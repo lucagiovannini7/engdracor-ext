@@ -78,7 +78,7 @@
       <sex value="MALE"/>
      </person>
      <person xml:id="joseph">
-      <persName>Joseph</persName>
+      <persName>Joseph Surface</persName>
       <sex value="MALE"/>
      </person>
      
@@ -103,10 +103,6 @@
       <persName>Moses</persName>
       <sex value="MALE"/>
      </person>
-     <person xml:id="mr_candour">
-      <persName>Mr. Candour</persName>
-      <sex value="MALE"/>
-     </person>
      <person xml:id="mrs_candour">
       <persName>Mrs. Candour</persName>
       <sex value="FEMALE"/>
@@ -115,16 +111,24 @@
       <persName>Rowley</persName>
       <sex value="MALE"/>
      </person>
-     <person xml:id="servant">
-      <persName>Servant</persName>
+     <person xml:id="servant_sneerwell">
+      <persName>Servant to Lady Sneerwell</persName>
+      <sex value="MALE"/>
+     </person>
+     <person xml:id="servant_joseph">
+      <persName>Servant to Joseph Surface</persName>
+      <sex value="MALE"/>
+     </person>
+     <person xml:id="servant_peter">
+      <persName>Servant to Peter</persName>
       <sex value="MALE"/>
      </person>
      <person xml:id="sir_benjamin">
-      <persName>Sir Benjamin</persName>
+      <persName>Sir Benjamin Backbite</persName>
       <sex value="MALE"/>
      </person>
      <person xml:id="sir_oliver">
-      <persName>Sir Oliver</persName>
+      <persName>Sir Oliver Surface</persName>
       <sex value="MALE"/>
      </person>
      <person xml:id="sir_peter">
@@ -392,7 +396,7 @@ schemes.</p>
      </sp>
      <stage>
       <hi>Enter</hi> SERVANT.</stage>
-     <sp who="#servant">
+     <sp who="#servant_sneerwell">
       <speaker>Servant.</speaker>
       <p>Mr. Surface, Madam.</p>
      </sp>
@@ -599,7 +603,7 @@ traduce one.</p>
      </sp>
      <stage>
       <hi>Enter</hi> SERVANT.</stage>
-     <sp who="#servant">
+     <sp who="#servant_sneerwell">
       <speaker>Servant.</speaker>
       <p>Mrs. Candour, Madam, if you are at
 leisure, will leave her carriage.</p>
@@ -714,7 +718,7 @@ bad as the tale-makers.</p>
      <stage>
       <pb n="11" facs="11"/>
       <hi>Enter</hi> SERVANT.</stage>
-     <sp who="#servant">
+     <sp who="#servant_sneerwell">
       <speaker>Servant.</speaker>
       <p>Sir Benjamin Backbite, and Mr. Crabtree.</p>
      </sp>
@@ -845,9 +849,9 @@ conscious of their weak part, avoid the least breath
 of air, and supply their want of stamina by care and
 circumspection.</p>
      </sp>
-     <sp who="#mr_candour">
+     <sp who="#mrs_candour">
       <speaker>
-       <hi>Mr.</hi> Candour.</speaker>
+       <hi>Mrs.</hi> Candour.</speaker>
       <p>I believe this may be some mistake;
 you know, Sir Benjamin, very trifling circumstances
 have often given rise to the most ingenious tales.</p>
@@ -4476,7 +4480,7 @@ like their birth-day cloaths, with their gloss on.</p>
       <speaker>JOSEPH.</speaker>
       <p>NO letter from Lady Teazle.</p>
      </sp>
-     <sp who="#servant">
+     <sp who="#servant_joseph">
       <speaker>Servant.</speaker>
       <p>No, Sir.</p>
      </sp>
@@ -4487,7 +4491,7 @@ come—I hope Sir Peter does not suspect me—but
 Charles's dissipation and extravagance are great points
 in my favour <stage>(<hi>knocking at the door</hi>)</stage>—see if it is her.</p>
      </sp>
-     <sp who="#servant">
+     <sp who="#servant_joseph">
       <speaker>Servant.</speaker>
       <p>'Tis Lady Teazle, sir; but she always
 orders her chair to the milliner's in the next street.</p>
@@ -4674,7 +4678,7 @@ assure you.</p>
 <stage>(<hi>knowing, a servant enters</hi>)</stage>—What do you want you
 scoundrell?</p>
      </sp>
-     <sp who="#servant">
+     <sp who="#servant_joseph">
       <pb n="63" facs="63"/>
       <speaker>Servant.</speaker>
       <p>I beg pardon, sir—I thought you would
@@ -4940,7 +4944,7 @@ furthur progress.</p>
 man who— <stage>(<hi>enter servant</hi>)</stage> What do you want
 sirrah?</p>
      </sp>
-     <sp who="#servant">
+     <sp who="#servant_joseph">
       <speaker>Servant.</speaker>
       <p>Your brother, sir, is at the door talking
 to a Gentleman; he says he knows you are at home,
@@ -5239,7 +5243,7 @@ him as me. Might not he Joseph?</p>
      </sp>
      <stage>
       <hi>Enter</hi> SERVANT.</stage>
-     <sp who="#servant">
+     <sp who="#servant_joseph">
       <speaker>Servant.</speaker>
       <p>
        <stage>(<hi>Whispering Joseph</hi>)</stage>—Lady Sneerwell, sir,
@@ -5528,14 +5532,14 @@ sentiments.</p>
      <head>SCENE <stage>JOSEPH SURFACE'S Apartments.</stage>
      </head>
      <stage>
-      <hi>Enter</hi> JOSEPH <hi>aud a</hi> SERVANT.</stage>
+      <hi>Enter</hi> JOSEPH <hi>and a</hi> SERVANT.</stage>
      <sp who="#joseph">
       <speaker>JOSEPH.</speaker>
       <p>MR. Stanley!—why should you think I would see
 Mr. Stanley; you know well enough he comes
 intreating for something.</p>
      </sp>
-     <sp who="#servant">
+     <sp who="#servant_joseph">
       <speaker>Servant.</speaker>
       <p>They let him in before I knew of it; and
 old Rowley is with him.</p>
