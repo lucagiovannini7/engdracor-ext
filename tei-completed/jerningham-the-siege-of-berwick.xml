@@ -69,7 +69,7 @@
      
      
      
-    <person xml:id="sir_alexander_seaton"><persName>Sir Alexander Seaton</persName><sex value="MALE"/></person><person xml:id="archibald"><persName>Archibald</persName><sex value="MALE"/></person><person xml:id="valentine"><persName>Valentine</persName><sex value="MALE"/></person><person xml:id="anselm"><persName>Anselm</persName><sex value="MALE"/></person><person xml:id="donaldson"><persName>Donaldson</persName><sex value="FEMALE"/></person><person xml:id="etherberta"><persName>Etherberta</persName><sex value="FEMALE"/></person><person xml:id="juliana"><persName>Juliana</persName><sex value="FEMALE"/></person><person xml:id="1st_man"><persName>1st Man</persName><sex value="MALE"/></person><person xml:id="2nd_man"><persName>2nd Man</persName><sex value="MALE"/></person><person xml:id="sentinel"><persName>Sentinel</persName><sex value="MALE"/></person><person xml:id="herald"><persName>Herald</persName><sex value="MALE"/></person><person xml:id="officer"><persName>Officer</persName><sex value="MALE"/></person></listPerson>
+    <person xml:id="sir_alexander_seaton"><persName>Sir Alexander Seaton</persName><sex value="MALE"/></person><person xml:id="archibald"><persName>Archibald</persName><sex value="MALE"/></person><person xml:id="valentine"><persName>Valentine</persName><sex value="MALE"/></person><person xml:id="anselm"><persName>Anselm</persName><sex value="MALE"/></person><person xml:id="donaldson"><persName>Donaldson</persName><sex value="FEMALE"/></person><person xml:id="etherberta"><persName>Etherberta</persName><sex value="FEMALE"/></person><person xml:id="juliana"><persName>Juliana</persName><sex value="FEMALE"/></person><person xml:id="first_man"><persName>1st Man</persName><sex value="MALE"/></person><person xml:id="second_man"><persName>2nd Man</persName><sex value="MALE"/></person><person xml:id="sentinel"><persName>Sentinel</persName><sex value="MALE"/></person><person xml:id="herald"><persName>Herald</persName><sex value="MALE"/></person><person xml:id="scottish_officer"><persName>Scottish_Officer</persName><sex value="MALE"/></person><person xml:id="english_officer"><persName>English Officer</persName><sex value="MALE"/></person></listPerson>
    </particDesc>
   </profileDesc>
   <revisionDesc>
@@ -1210,7 +1210,7 @@ And Spoken by MR. HARLEY.</byline>
       </sp>
       <stage>
        <hi>Enter an</hi> OFFICER.</stage>
-      <sp who="#officer">
+      <sp who="#scottish_officer">
        <speaker>OFFICER.</speaker>
        <l>I come to pour glad tidings on your ear!</l>
        <l>Your sons—</l>
@@ -1219,7 +1219,7 @@ And Spoken by MR. HARLEY.</byline>
        <speaker>ETHELBERTA.</speaker>
        <l>What of my sons?</l>
       </sp>
-      <sp who="#officer">
+      <sp who="#scottish_officer">
        <speaker>OFFICER.</speaker>
        <l>They are return'd:</l>
        <l>Relenting, as 'tis thought, of his intention,</l>
@@ -1230,7 +1230,7 @@ And Spoken by MR. HARLEY.</byline>
        <speaker>ETHELBERTA.</speaker>
        <l>Ah! tell me where you saw them?</l>
       </sp>
-      <sp who="#officer">
+      <sp who="#scottish_officer">
        <speaker>OFFICER.</speaker>
        <l>Ent'ring at</l>
        <l>The southern gate, amidst th' applauding multitude!</l>
@@ -1242,7 +1242,7 @@ And Spoken by MR. HARLEY.</byline>
        <l>Wherefore do they</l>
        <l>Linger thus?</l>
       </sp>
-      <sp who="#officer">
+      <sp who="#scottish_officer">
        <speaker>OFFICER.</speaker>
        <l>Methinks I hear their foot-steps—</l>
       </sp>
@@ -2004,7 +2004,7 @@ And Spoken by MR. HARLEY.</byline>
       <stage>
        <pb n="51" facs="59"/>
        <hi>Enter an</hi> OFFICER.</stage>
-      <sp who="#officer">
+      <sp who="#english_officer">
        <speaker>OFFICER.</speaker>
        <l>The General now in council</l>
        <l>Waits your attendance.</l>
@@ -2029,7 +2029,7 @@ And Spoken by MR. HARLEY.</byline>
       </sp>
       <stage>
        <hi>Enter</hi> OFFICER.</stage>
-      <sp who="#officer">
+      <sp who="#english_officer">
        <speaker>OFFICER.</speaker>
        <l>The General bids me lead</l>
        <l>You to the fatal spot, with orders that</l>
@@ -2048,18 +2048,18 @@ And Spoken by MR. HARLEY.</byline>
         <hi>The place where pillars are erected; men with ropes, &amp;c.</hi>
        </stage>
       </head>
-      <sp who="#1st_man">
+      <sp who="#first_man">
        <speaker>FIRST MAN.</speaker>
        <l>I relish not this barb'rous employment;</l>
        <l>It pains me to behold these ligaments,</l>
        <l>With which we soon must bind the valiant youths.</l>
       </sp>
-      <sp who="#2nd_man">
+      <sp who="#second_man">
        <speaker>SECOND MAN.</speaker>
        <l>'Tis said the Mother now is with the General,</l>
        <l>Imploring for her sons.</l>
       </sp>
-      <sp who="#1st_man">
+      <sp who="#first_man">
        <speaker>FIRST MAN.</speaker>
        <l>I fear in vain!</l>
        <l>Behold, they now approach.</l>
@@ -2171,7 +2171,7 @@ And Spoken by MR. HARLEY.</byline>
       </sp>
       <stage>
        <hi>Enter</hi> OFFICER.</stage>
-      <sp who="#officer">
+      <sp who="#english_officer">
        <speaker>OFFICER.</speaker>
        <l>The General bids me urge you to retire.</l>
       </sp>
@@ -2181,7 +2181,7 @@ And Spoken by MR. HARLEY.</byline>
        <l>This last dear horror of a sad farewell?</l>
        <stage>(<hi>Leans overpower'd upon</hi> ANSELM.)</stage>
       </sp>
-      <sp who="#officer">
+      <sp who="#english_officer">
        <speaker>OFFICER.</speaker>
        <l>The General also says, that one of these</l>
        <l>Youths may return, and that the choice remains</l>
@@ -2195,7 +2195,7 @@ And Spoken by MR. HARLEY.</byline>
         <pb n="56" facs="64"/>Of one, say by that act should I not condemn</l>
        <l>The other to the fate that threatens him?</l>
       </sp>
-      <sp who="#officer">
+      <sp who="#english_officer">
        <speaker>OFFICER.</speaker>
        <l>Reflect, that by these means you will prevent</l>
        <l>Th' entire extinction of your name.</l>
@@ -2242,7 +2242,7 @@ And Spoken by MR. HARLEY.</byline>
        <l>That I might fall death-smitten on this spot,</l>
        <l>And in one grave be buried with my sons!</l>
       </sp>
-      <sp who="#officer">
+      <sp who="#english_officer">
        <speaker>OFFICER.</speaker>
        <l>The time expires, the truce will shortly end,</l>
        <l>The war will be renew'd, and from you town</l>
@@ -2253,7 +2253,7 @@ And Spoken by MR. HARLEY.</byline>
        <l>To pierce my children—</l>
        <l>Tort'ring madness harbours in the thought.</l>
       </sp>
-      <sp who="#officer">
+      <sp who="#english_officer">
        <speaker>OFFICER.</speaker>
        <l>That devious path-way leads not to the town.</l>
       </sp>
