@@ -10,9 +10,9 @@
      <persName>
       <surname>Goldsmith</surname>
       <forename>Oliver</forename>
-      <idno type="VIAF">100167171</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q236236</idno>
+     <idno type="VIAF">100167171</idno>
+     <idno type="wikidata">Q236236</idno>
     </author>
    </titleStmt>
    <publicationStmt>

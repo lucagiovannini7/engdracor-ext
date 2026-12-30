@@ -10,9 +10,9 @@
      <persName>
       <surname>Morton</surname>
       <forename>Thomas</forename>
-      <idno type="VIAF">34530533</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q7792577</idno>
+     <idno type="VIAF">34530533</idno>
+     <idno type="wikidata">Q7792577</idno>
     </author>
    </titleStmt>
    <publicationStmt>

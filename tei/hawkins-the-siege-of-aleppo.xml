@@ -10,9 +10,9 @@
      <persName>
       <surname>Hawkins</surname>
       <forename>William</forename>
-      <idno type="VIAF">21055808</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q8011030</idno>
+     <idno type="VIAF">21055808</idno>
+     <idno type="wikidata">Q8011030</idno>
     </author>
    </titleStmt>
    <publicationStmt>

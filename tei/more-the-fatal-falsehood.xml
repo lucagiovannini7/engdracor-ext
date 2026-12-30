@@ -10,9 +10,9 @@
      <persName>
       <surname>More</surname>
       <forename>Hannah</forename>
-      <idno type="VIAF">51802053</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q25880</idno>
+     <idno type="VIAF">51802053</idno>
+     <idno type="wikidata">Q25880</idno>
     </author>
    </titleStmt>
    <publicationStmt>

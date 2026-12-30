@@ -10,9 +10,9 @@
      <persName>
       <surname>Inchbald</surname>
       <forename>Elizabeth</forename>
-      <idno type="VIAF">59084053</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q469974</idno>
+     <idno type="VIAF">59084053</idno>
+     <idno type="wikidata">Q469974</idno>
     </author>
    </titleStmt>
    <publicationStmt>

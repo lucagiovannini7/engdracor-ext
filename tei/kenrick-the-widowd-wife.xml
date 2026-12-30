@@ -10,9 +10,9 @@
      <persName>
       <surname>Kenrick</surname>
       <forename>William</forename>
-      <idno type="VIAF">18469089</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q8013950</idno>
+     <idno type="VIAF">18469089</idno>
+     <idno type="wikidata">Q8013950</idno>
     </author>
    </titleStmt>
    <publicationStmt>

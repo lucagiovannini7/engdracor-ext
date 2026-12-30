@@ -10,9 +10,9 @@
      <persName>
       <surname>Reed</surname>
       <forename>Joseph</forename>
-      <idno type="VIAF">49591181</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q17424043</idno>
+     <idno type="VIAF">49591181</idno>
+     <idno type="wikidata">Q17424043</idno>
     </author>
    </titleStmt>
    <publicationStmt>

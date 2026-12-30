@@ -10,9 +10,9 @@
      <persName>
       <surname>Francklin</surname>
       <forename>Thomas</forename>
-      <idno type="VIAF">27112052</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q7789786</idno>
+     <idno type="VIAF">27112052</idno>
+     <idno type="wikidata">Q7789786</idno>
     </author>
    </titleStmt>
    <publicationStmt>

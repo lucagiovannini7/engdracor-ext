@@ -10,9 +10,9 @@
      <persName>
       <surname>Mason</surname>
       <forename>William</forename>
-      <idno type="VIAF">95718679</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q3098261</idno>
+     <idno type="VIAF">95718679</idno>
+     <idno type="wikidata">Q3098261</idno>
     </author>
    </titleStmt>
    <publicationStmt>

@@ -10,9 +10,9 @@
      <persName>
       <surname>Congreve</surname>
       <forename>William</forename>
-      <idno type="VIAF">24616924</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q366805</idno>
+     <idno type="VIAF">24616924</idno>
+     <idno type="wikidata">Q366805</idno>
     </author>
    </titleStmt>
    <publicationStmt>

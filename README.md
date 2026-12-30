@@ -20,6 +20,7 @@ JJ — Jan Jokisch · LG — Luca Giovannini · TK — Tabeer Khilji
 | 2026-12-22 – 29 | LG | speaker-pointer audit: 3,369 `@who` corrected across 27 plays; 31 missing cast members added; actor names replaced by role names |
 | 2026-12-29 | LG | `originalSource` restored in all 271 files; citations cleaned; `listPerson` reformatted; last unresolved `@who` cleared |
 | 2026-12-30 | LG | code moved to `scripts/`; line endings normalised to LF; `xml:id` assigned, `eng000755`–`eng001025` |
+| 2026-12-30 | LG | author identifiers corrected: VIAF moved out of `persName`, 16 corrupt VIAF ids repaired |
 
 Full account in [`documentation.md`](documentation.md).
 

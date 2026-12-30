@@ -10,9 +10,9 @@
      <persName>
       <surname>Hull</surname>
       <forename>Thomas</forename>
-      <idno type="VIAF">62913465</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q16238654</idno>
+     <idno type="VIAF">62913465</idno>
+     <idno type="wikidata">Q16238654</idno>
     </author>
    </titleStmt>
    <publicationStmt>

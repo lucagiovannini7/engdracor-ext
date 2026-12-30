@@ -10,9 +10,9 @@
      <persName>
       <surname>Whitehead</surname>
       <forename>William</forename>
-      <idno type="VIAF">39437154</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q921241</idno>
+     <idno type="VIAF">39437154</idno>
+     <idno type="wikidata">Q921241</idno>
     </author>
    </titleStmt>
    <publicationStmt>

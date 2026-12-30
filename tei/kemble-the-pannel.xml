@@ -10,9 +10,9 @@
      <persName>
       <surname>Kemble</surname>
       <forename>John Philip</forename>
-      <idno type="VIAF">74763759</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q1701422</idno>
+     <idno type="VIAF">74763759</idno>
+     <idno type="wikidata">Q1701422</idno>
     </author>
    </titleStmt>
    <publicationStmt>

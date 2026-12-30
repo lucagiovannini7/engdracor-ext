@@ -501,6 +501,69 @@ deciding to leave it alone:
 
 ---
 
+### 30 December — author identifiers
+
+Two faults in the `<author>` element, one visible and one not.
+
+**The display name contained the identifier.** The VIAF `<idno>` had been
+nested *inside* `<persName>`, so the normalised text content of the name —
+which is what a reader and the API both see — came out as "Rowe Nicholas
+19751395". DraCor's own encoding, and its exemplum in the schema
+documentation, put the identifiers beside `<persName>`, not within it. All
+271 author elements were rebuilt accordingly. No name text was altered; the
+script asserted that every name constituent and every identifier survived
+unchanged.
+
+While doing so, a second non-conformance in the same element was corrected:
+all 270 Wikidata identifiers carried
+`xml:base="http://www.wikidata.org/entity/"`, where the schema documentation
+states that in DraCor `xml:base` "is only used on the element `idno` that
+contains the corpus name in the corpus.xml". The content was already a bare
+QID, which is what the schema's own constraint requires, so dropping the
+attribute lost nothing.
+
+The author element now reads:
+
+```xml
+<author>
+ <persName>
+  <surname>Addison</surname>
+  <forename>Joseph</forename>
+ </persName>
+ <idno type="VIAF">7413288</idno>
+ <idno type="wikidata">Q206384</idno>
+</author>
+```
+
+**Sixteen VIAF identifiers were corrupt**, reading `-2147483648` across three
+authors. That number is `INT32_MIN`, and the reason is now clear: VIAF issues
+long cluster identifiers alongside short ones, and two of these three authors
+have identifiers of twenty and twenty-one digits. Read into a signed 32-bit
+field, they overflow to exactly that value. The correct identifiers were
+recovered through each author's Wikidata QID, which is the safer key — the
+same precaution that caught the two George Colmans sharing one identifier:
+
+| Author | Wikidata | VIAF | Files |
+|---|---|---|---|
+| John O'Keeffe, 1747–1833 | Q6250929 | 78145067061566630171 | 11 |
+| Frederick Reynolds, 1764–1841 | Q5497124 | 256149196531574792215 | 2 |
+| Richard Glover, 1712–1785 | Q337600 | 7400223 | 3 |
+
+Two caveats. Glover does not fit the pattern: 7400223 sits well inside a
+32-bit integer and cannot have overflowed, so the source probably held one of
+the other VIAF clusters Wikidata records for him. The identifier used here is
+the one VIAF itself links back to Q337600, verifiable in both directions, but
+it may not be the value that was originally there. And Reynolds has a decoy:
+one reference work gives him VIAF 15607478, but that cluster is a bare
+"Reynolds, Frederick" with no dates and no works, and is a different man.
+
+Worth following up: if a 32-bit field somewhere in the extraction pipeline
+mangled these, it may have mangled other long identifiers silently. Nothing
+else in the corpus shows the signature, but the metadata scripts are the
+place to look.
+
+---
+
 ## 3. Corrections to earlier decisions
 
 Three decisions made early were later checked against the actual DraCor
@@ -651,9 +714,10 @@ is duplicated.
 **Author Wikidata ids are done**: 270 of 271 files carry one, the exception
 being the pseudonymous 1721 Bickerstaff above. `scripts/viaf_to_wikidata.ipynb`
 resolved the 89 authors against Wikidata via their VIAF ids, writing them to
-`author_wikidata.csv` for review before insertion. Three VIAF ids were corrupt
+`author_wikidata.csv` for review before insertion. Three authors' VIAF ids were corrupt
 in the source data (`-2147483648`, an integer overflow) — Richard Glover, John
-O'Keeffe and Frederick Reynolds — and were checked by hand. The review step was
+O'Keeffe and Frederick Reynolds, 16 files in all — and were repaired on 30
+December; see that entry. The review step was
 not optional: matching by surname alone merges Colley and Theophilus Cibber,
 father and son, and the two George Colmans were in fact found sharing one id on
 29 December.

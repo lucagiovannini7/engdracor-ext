@@ -10,9 +10,9 @@
      <persName>
       <surname>Fielding</surname>
       <forename>Henry</forename>
-      <idno type="VIAF">61545697</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q34190</idno>
+     <idno type="VIAF">61545697</idno>
+     <idno type="wikidata">Q34190</idno>
     </author>
    </titleStmt>
    <publicationStmt>

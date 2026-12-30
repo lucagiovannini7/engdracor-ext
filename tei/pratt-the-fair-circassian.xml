@@ -10,9 +10,9 @@
      <persName>
       <surname>Pratt</surname>
       <forename>Samuel Jackson</forename>
-      <idno type="VIAF">68979200</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q6118146</idno>
+     <idno type="VIAF">68979200</idno>
+     <idno type="wikidata">Q6118146</idno>
     </author>
    </titleStmt>
    <publicationStmt>

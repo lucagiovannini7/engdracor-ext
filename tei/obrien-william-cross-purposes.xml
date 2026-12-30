@@ -10,9 +10,9 @@
      <persName>
       <surname>O'Brien, William</surname>
       <forename>William</forename>
-      <idno type="VIAF">77111830</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q18736132</idno>
+     <idno type="VIAF">77111830</idno>
+     <idno type="wikidata">Q18736132</idno>
     </author>
    </titleStmt>
    <publicationStmt>

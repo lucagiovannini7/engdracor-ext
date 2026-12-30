@@ -10,9 +10,9 @@
      <persName>
       <surname>Cibber</surname>
       <forename>Colley</forename>
-      <idno type="VIAF">51763613</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q918326</idno>
+     <idno type="VIAF">51763613</idno>
+     <idno type="wikidata">Q918326</idno>
     </author>
    </titleStmt>
    <publicationStmt>

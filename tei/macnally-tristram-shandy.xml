@@ -10,9 +10,9 @@
      <persName>
       <surname>MacNally</surname>
       <forename>Leonard</forename>
-      <idno type="VIAF">8442670</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q52154328</idno>
+     <idno type="VIAF">8442670</idno>
+     <idno type="wikidata">Q52154328</idno>
     </author>
    </titleStmt>
    <publicationStmt>

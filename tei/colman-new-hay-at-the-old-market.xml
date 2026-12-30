@@ -10,9 +10,9 @@
      <persName>
       <surname>Colman</surname>
       <forename>George</forename>
-      <idno type="VIAF">30345422</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q513170</idno>
+     <idno type="VIAF">30345422</idno>
+     <idno type="wikidata">Q513170</idno>
     </author>
    </titleStmt>
    <publicationStmt>

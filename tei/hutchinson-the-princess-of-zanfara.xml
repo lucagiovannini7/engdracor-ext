@@ -10,9 +10,9 @@
      <persName>
       <surname>Hutchinson</surname>
       <forename>William</forename>
-      <idno type="VIAF">29873897</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q8012742</idno>
+     <idno type="VIAF">29873897</idno>
+     <idno type="wikidata">Q8012742</idno>
     </author>
    </titleStmt>
    <publicationStmt>

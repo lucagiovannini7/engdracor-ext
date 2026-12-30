@@ -10,9 +10,9 @@
      <persName>
       <surname>King</surname>
       <forename>Thomas</forename>
-      <idno type="VIAF">33375268</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q7791537</idno>
+     <idno type="VIAF">33375268</idno>
+     <idno type="wikidata">Q7791537</idno>
     </author>
    </titleStmt>
    <publicationStmt>

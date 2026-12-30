@@ -10,9 +10,9 @@
      <persName>
       <surname>Berquin</surname>
       <forename>Arnaud</forename>
-      <idno type="VIAF">100160188</idno>
      </persName>
-     <idno type="wikidata" xml:base="http://www.wikidata.org/entity/">Q350566</idno>
+     <idno type="VIAF">100160188</idno>
+     <idno type="wikidata">Q350566</idno>
     </author>
    </titleStmt>
    <publicationStmt>
