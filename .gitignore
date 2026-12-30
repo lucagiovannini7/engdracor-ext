@@ -1,0 +1,8 @@
+# Editor and tooling state
+.claude/
+.ipynb_checkpoints/
+
+# Local-only working directories: backup/ holds a 43 MB copy of the corpus,
+# Claude outputs/ holds scratch exports. Neither belongs in the repository.
+backup/
+Claude outputs/

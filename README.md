@@ -2,6 +2,27 @@
 # ECCO_Drama
 A collection of 288 English-language plays sourced from ECCO-TCP.
 
+## Changelog
+
+JJ — Jan Jokisch · LG — Luca Giovannini · TK — Tabeer Khilji
+
+| Date | Who | Change |
+|---|---|---|
+| 2024-12 | JJ | 288 source plays imported into `xml/` |
+| 2025-09 | JJ | divs normalised; stage directions and direct speech standardised |
+| 2026-06 | LG | `scripts/convert_to_dracor.py` written; sources converted to DraCor TEI in `tei/` |
+| 2026-07 – 10 | TK | cast lists and speaker disambiguation, using `scripts/cast_list_editor_for_engdracor.html` |
+| 2026-11 | LG | 19th-century plays added; editor updated |
+| 2026-12-17 | LG | `scripts/dracor-check.html` built; converter title and `@who` bugs fixed; `xml:lang` added |
+| 2026-12-18 | LG | DraCor schema migrations 001–005 applied; identifiers and `@who` normalised; genre added from `corpus_metadata.csv`; author Wikidata ids from VIAF |
+| 2026-12-19 | LG | remaining cast lists completed; all blocking errors cleared; 539 speeches assigned with `scripts/assign_speakers.html` |
+| 2026-12-21 | LG | collective characters moved to `personGrp`; minor name and gender fixes |
+| 2026-12-22 – 29 | LG | speaker-pointer audit: 3,369 `@who` corrected across 27 plays; 31 missing cast members added; actor names replaced by role names |
+| 2026-12-29 | LG | `originalSource` restored in all 271 files; citations cleaned; `listPerson` reformatted; last unresolved `@who` cleared |
+| 2026-12-30 | LG | code moved to `scripts/`; line endings normalised to LF; `xml:id` assigned, `eng000755`–`eng001025` |
+
+Full account in [`documentation.md`](documentation.md).
+
 ## Project Description
 This project resulted out of the need to create a collection of 18<sup>th</sup>-century English-language plays. Instead of proceeding from manually encoding files, I thought it quicker and more beneficial for the community to improve upon the mostly automatically encoded files that resulted from the Eighteenth Century Collection Online-Text Creation Partnership ([ECCO-TCP](http://www.lib.umich.edu/tcp/ecco)). I have examined all the files containing dramatic components (in the form of stage directions), keeping only actual plays. In a second step, motivated by my own research interests, I have excluded everything not corresponding with my myopic understanding of full, spoken, dramatic works, i.e., the following genre were removed: operas, musical farces/plays/dramas, burlettas, oratorios, dramatic entertainments, masques, pantomimes, interludes, etc. What remains is a collection of comedies, tragedies, dramas, farces, plays, mock-tragedies, tragicomedies, etc. This leaves us with 288 files, of which 3 are translations from French and 12 are at present unfixable.
 

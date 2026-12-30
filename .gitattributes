@@ -1,0 +1,11 @@
+# The conversion script runs on Windows and writes CRLF, which made every
+# corpus file look wholly rewritten in git diff even when only a line or two
+# had changed. Pinning the working corpus to LF keeps diffs reviewable.
+tei/*.xml text eol=lf
+
+# old-tei/ and the corpus metadata were committed with CRLF and are
+# consistent with it; they are left alone so this rule does not churn files
+# that nobody has touched.
+old-tei/*.xml       -text
+corpus.xml          -text
+corpus_metadata.csv -text

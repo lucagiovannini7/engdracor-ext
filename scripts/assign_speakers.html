@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assign Speakers</title>
+<style>
+:root{
+  --paper:#fdfdfc; --panel:#f4f4f2; --line:#e3e3df; --line-2:#cfcfc9;
+  --ink:#1b1b19; --ink-2:#5f5f5a; --ink-3:#8e8e87;
+  --accent:#2f5d50; --accent-soft:#e8efec;
+  --hit:#fbf3d9; --hit-line:#d9c48a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#17191a; --panel:#1f2223; --line:#2f3335; --line-2:#434849;
+  --ink:#ecebe7; --ink-2:#aeada7; --ink-3:#85847e;
+  --accent:#86c0ad; --accent-soft:#1e2a27;
+  --hit:#2c2819; --hit-line:#6b5c2e;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.25}
+h1{font-size:2.4rem;letter-spacing:-.015em}
+p{margin:0 0 1em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hidden{display:none!important}
+button{font:inherit;color:inherit}
+.lnk{background:none;border:0;padding:0;font:inherit;font-size:.92rem;color:var(--ink-2);
+  cursor:pointer;border-bottom:1px solid var(--line-2)}
+.lnk:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.lnk:disabled{opacity:.35;cursor:not-allowed}
+.go{background:var(--accent);color:var(--paper);border:0;border-radius:3px;
+  padding:10px 22px;font:inherit;cursor:pointer}
+.go:disabled{background:var(--line-2);color:var(--ink-3);cursor:not-allowed}
+
+/* start */
+.start{max-width:640px;margin:0 auto;padding:11vh 28px}
+.start .lede{color:var(--ink-2);font-size:1.03rem;margin-bottom:2.4em}
+.drop{border:1px solid var(--line-2);border-radius:4px;padding:52px 28px;text-align:center;cursor:pointer}
+.drop:hover,.drop.hot{border-color:var(--accent);background:var(--panel)}
+.drop .big{font-family:var(--serif);font-size:1.25rem;display:block;margin-bottom:6px}
+.drop .small{color:var(--ink-3);font-size:.9rem}
+.meta{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-3);font-size:.9rem}
+
+/* work area */
+.work{display:grid;grid-template-columns:260px minmax(0,1fr) 290px;height:100%}
+.rail{border-right:1px solid var(--line);overflow:auto;padding:22px 0}
+.rail.right{border-right:0;border-left:1px solid var(--line);padding:22px 20px}
+.cap{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);padding:0 20px 10px}
+.tbtn{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;
+  padding:7px 20px;cursor:pointer;font-size:.86rem;color:var(--ink-2)}
+.tbtn:hover{color:var(--ink);background:var(--panel)}
+.tbtn[aria-current="true"]{color:var(--ink);border-left-color:var(--accent);font-weight:500}
+.tbtn .n{float:right;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+.stage-col{overflow:auto;padding:18px 40px 30vh}
+.confirm{position:sticky;top:0;z-index:5;background:var(--accent-soft);border:1px solid var(--accent);
+  border-radius:4px;padding:13px 18px;margin:0 0 18px;display:flex;align-items:baseline;gap:12px;
+  flex-wrap:wrap;max-width:68ch}
+.confirm.empty{background:var(--panel);border-color:var(--line-2)}
+.confirm .q{color:var(--ink-2);font-size:.9rem}
+.confirm b{font-family:var(--serif);font-size:1.3rem;font-weight:400}
+.confirm .hint{margin-left:auto;font-size:.78rem;color:var(--ink-3)}
+.confirm .hint kbd,.keys kbd{font-family:var(--mono);font-size:.74rem;border:1px solid var(--line-2);
+  border-radius:3px;padding:0 4px;margin:0 1px}
+.confirm .done{width:100%;font-family:var(--mono);font-size:.76rem;color:var(--accent)}
+.crumb{font-family:var(--mono);font-size:.78rem;color:var(--ink-3);margin-bottom:3px}
+.sub{color:var(--ink-2);font-size:.92rem;font-style:italic;margin-bottom:20px}
+
+.sp{padding:9px 0 9px 14px;border-left:2px solid transparent;max-width:68ch}
+.sp .who{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:block}
+.sp .txt{font-family:var(--serif);font-size:1.02rem;line-height:1.75}
+.sp.target{background:var(--hit);border-left-color:var(--hit-line);padding:16px 18px;border-radius:3px;margin:14px 0}
+.sp.target .who{color:#8a6d1f;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sp.target .who{color:#d6bb62}}
+.stagedir{font-style:italic;color:var(--ink-2);font-size:.93rem;padding:7px 0 7px 14px;max-width:68ch}
+.stagedir.key{color:var(--accent);font-weight:500}
+.divider{border:0;border-top:1px solid var(--line);margin:18px 0;max-width:68ch}
+
+/* picker */
+.pick input[type=search]{font:inherit;font-size:.92rem;width:100%;padding:8px 10px;
+  border:1px solid var(--line-2);border-radius:3px;background:var(--paper);color:var(--ink)}
+.pick input:focus{outline:none;border-color:var(--accent)}
+.chars{list-style:none;margin:12px 0 0;padding:0;max-height:46vh;overflow:auto}
+.chars li{margin-bottom:2px}
+.chars button{display:flex;width:100%;gap:8px;align-items:baseline;text-align:left;background:none;
+  border:1px solid transparent;border-radius:3px;padding:6px 9px;cursor:pointer;font-size:.9rem}
+.chars button:hover{background:var(--panel)}
+.chars button.sel{border-color:var(--accent);background:var(--accent-soft)}
+.chars .k{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);margin-left:auto}
+.chars .sx{font-size:.72rem;color:var(--ink-3)}
+.sugg{font-size:.85rem;color:var(--ink-2);margin:10px 0 0}
+.sugg b{font-weight:500;color:var(--ink)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.keys{margin-top:16px;font-size:.78rem;color:var(--ink-3);line-height:1.9}
+.keys kbd{font-family:var(--mono);font-size:.74rem;border:1px solid var(--line-2);border-radius:3px;padding:0 4px}
+.newchar{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-2)}
+.newchar input,.newchar select{font:inherit;font-size:.85rem;padding:5px 7px;border:1px solid var(--line-2);
+  border-radius:3px;background:var(--paper);color:var(--ink);width:100%;margin-top:5px}
+.prog{font-size:.84rem;color:var(--ink-3);margin-bottom:14px;font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.done{font-family:var(--mono);font-size:.78rem;color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--paper);
+  padding:9px 18px;border-radius:3px;font-size:.88rem;z-index:50}
+@media (max-width:1100px){.work{grid-template-columns:1fr}.rail{display:none}}
+</style>
+</head>
+<body>
+
+<section id="start" class="start">
+  <h1>Assign speakers</h1>
+  <p class="lede">Works through the speeches that carry no <code>@who</code>, one at a time,
+    with the scene around them. Everything runs in this page; nothing is uploaded.</p>
+  <div class="drop" id="drop" tabindex="0" role="button">
+    <span class="big">Drop the tei-completed folder here</span>
+    <span class="small">or click to choose the XML files</span>
+    <input type="file" id="files" multiple accept=".xml" class="hidden" webkitdirectory>
+    <input type="file" id="files2" multiple accept=".xml" class="hidden">
+  </div>
+  <div class="meta">
+    <button class="lnk" id="pickFiles">choose individual files instead</button>
+    <span id="loadNote"></span>
+  </div>
+</section>
+
+<section id="work" class="work hidden">
+  <nav class="rail" aria-label="Kinds of speech">
+    <div class="cap">Kinds</div>
+    <div id="tiers"></div>
+    <div class="cap" style="margin-top:22px">Plays</div>
+    <div id="plays"></div>
+  </nav>
+  <main class="stage-col" id="scene"></main>
+  <aside class="rail right">
+    <div class="prog" id="prog"></div>
+    <div class="bar"><i id="barfill" style="width:0"></i></div>
+    <div class="pick">
+      <input type="search" id="filter" placeholder="type to find a character" autocomplete="off">
+      <ul class="chars" id="chars"></ul>
+      <div class="sugg" id="sugg"></div>
+      <div class="newchar">
+        <label>not listed? add a character
+          <input type="text" id="newid" placeholder="id, e.g. soldier">
+        </label>
+        <select id="newsex">
+          <option value="">sex…</option><option>MALE</option><option>FEMALE</option><option>UNKNOWN</option>
+        </select>
+      </div>
+      <div class="acts">
+        <button class="go" id="assign">Assign</button>
+        <button class="lnk" id="skip">Skip</button>
+        <button class="lnk" id="back">Back</button>
+      </div>
+      <div class="keys">
+        <kbd>↑</kbd><kbd>↓</kbd> move through the list ·
+        <kbd>Enter</kbd> assign and go on<br>
+        <kbd>→</kbd> skip · <kbd>←</kbd> back ·
+        <kbd>p</kbd> use the previous speaker<br>
+        <kbd>1</kbd>–<kbd>9</kbd> pick by number
+      </div>
+      <div class="acts">
+        <button class="lnk" id="save">Save decisions</button>
+        <button class="lnk" id="restart">Load other files</button>
+      </div>
+      <div class="done" id="savedinfo"></div>
+    </div>
+  </aside>
+</section>
+
+<script>
+"use strict";
+const TEI="http://www.tei-c.org/ns/1.0", XMLNS="http://www.w3.org/XML/1998/namespace";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const flat=s=>(s||"").replace(/\s+/g," ").trim();
+
+const ENTERS=/\b(enter|re-enter|discovers|manet)\b/i, LEAVES=/\b(exit|exeunt)\b/i;
+const VOICE=/\b(voice|voices|within|without|cry|cries|noise|shout)\b/i;
+const SONG=/\b(song|chorus|air|duet|glee|trio|catch|recitative|ballad|dance)\b/i;
+
+const state={plays:[],items:[],idx:0,tier:"",play:"",sel:[],decisions:new Map()};
+
+/* ---------- reading the files ---------- */
+function charsOf(doc){
+  const out=[];
+  const pd=doc.getElementsByTagNameNS(TEI,"particDesc")[0];
+  if(!pd) return out;
+  for(const el of pd.querySelectorAll("person,personGrp")){
+    const id=el.getAttributeNS(XMLNS,"id"); if(!id) continue;
+    const pn=el.getElementsByTagNameNS(TEI,"persName")[0];
+    const sx=el.getElementsByTagNameNS(TEI,"sex")[0];
+    out.push({id,name:flat(pn?pn.textContent:id),
+      sex:(sx?sx.getAttribute("value"):el.getAttribute("sex"))||""});
+  }
+  return out;
+}
+/** everything in the body, in document order: speeches and stage directions */
+function sequence(doc){
+  const seq=[]; const root=doc.documentElement; if(!root) return seq;
+  const walk=n=>{
+    for(let c=n.firstElementChild;c;c=c.nextElementSibling){
+      if(c.localName==="sp"){
+        const sk=c.getElementsByTagNameNS(TEI,"speaker")[0];
+        // the spoken words only: the speaker label is shown separately
+        let spoken="";
+        for(const kid of c.children) if(kid.localName!=="speaker") spoken+=" "+kid.textContent;
+        seq.push({kind:"sp",el:c,who:c.getAttribute("who")||"",
+          label:flat(sk?sk.textContent:""),text:flat(spoken)||flat(c.textContent)});
+      } else if(c.localName==="stage"){
+        seq.push({kind:"stage",el:c,text:flat(c.textContent)});
+      } else if(c.localName==="head"){
+        seq.push({kind:"head",el:c,text:flat(c.textContent)});
+      } else if(c.localName==="pb"){
+        seq.push({kind:"pb",n:c.getAttribute("n"),facs:c.getAttribute("facs")});
+      } else walk(c);
+    }
+  };
+  walk(root);
+  return seq;
+}
+function classify(it){
+  const {inFront,stage,leading,cands}=it;
+  if(inFront) return "paratext (prologue/epilogue)";
+  if(!stage) return "no stage direction";
+  if(SONG.test(stage)||SONG.test(it.text.slice(0,60))) return "song or chorus";
+  if(VOICE.test(stage)) return "offstage voice";
+  if(LEAVES.test(stage)&&cands.length===1) return "an exit";
+  if(cands.length===1) return leading?"one named, stage opens the speech":"one named, scene opening";
+  if(cands.length>1) return "several named";
+  return "stage names nobody";
+}
+/** The speech is proposed for the single character the stage names. */
+function proposalFor(it){
+  return (it.cands.length===1 && !LEAVES.test(it.stage)) ? it.cands[0] : "";
+}
+function namedIn(stage,chars){
+  const low=" "+stage.toLowerCase().replace(/[^a-z0-9]/g," ")+" ";
+  return chars.filter(c=>{
+    const ws=new Set((c.name+" "+c.id).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>=4));
+    for(const w of ws) if(low.includes(" "+w+" ")) return true;
+    return false;
+  }).map(c=>c.id);
+}
+async function load(fileList){
+  const files=Array.from(fileList).filter(f=>/\.xml$/i.test(f.name));
+  if(!files.length){toast("No XML files found");return;}
+  $("#loadNote").textContent=" reading "+files.length+" files…";
+  state.plays=[];state.items=[];
+  for(const f of files){
+    const txt=await f.text();
+    const doc=new DOMParser().parseFromString(txt,"application/xml");
+    if(doc.getElementsByTagName("parsererror")[0]) continue;
+    const chars=charsOf(doc);
+    const seq=sequence(doc);
+    const body=doc.getElementsByTagNameNS(TEI,"body")[0];
+    const play={name:f.name,chars,seq};
+    state.plays.push(play);
+    let page={n:"",facs:""}, nth=0;
+    seq.forEach((node,k)=>{
+      if(node.kind==="pb"){page={n:node.n,facs:node.facs};return;}
+      if(node.kind!=="sp"||node.who) return;
+      nth++;
+      const inFront=!(body&&body.contains(node.el));
+      const innerStage=Array.from(node.el.children).find(x=>x.localName==="stage");
+      const firstSpoken=Array.from(node.el.children).find(x=>["l","p","lg","ab"].includes(x.localName));
+      const leading=!!(innerStage&&firstSpoken&&
+        (innerStage.compareDocumentPosition(firstSpoken)&Node.DOCUMENT_POSITION_FOLLOWING));
+      let stage="";
+      if(leading) stage=flat(innerStage.textContent);
+      else { for(let j=k-1;j>=0;j--){ if(seq[j].kind==="sp")break;
+             if(seq[j].kind==="stage"){stage=seq[j].text;break;} } }
+      const it={play:play.name,nth,seqIndex:k,el:node.el,text:node.text,
+        stage,leading,inFront,page:page.n||"",facs:page.facs||"",
+        cands:stage?namedIn(stage,chars):[]};
+      it.tier=classify(it);
+      it.proposal=proposalFor(it);
+      state.items.push(it);
+    });
+  }
+  if(!state.items.length){toast("Every speech already has a speaker");return;}
+  const order=["one named, scene opening","one named, stage opens the speech","several named",
+    "an exit","offstage voice","song or chorus","stage names nobody","no stage direction",
+    "paratext (prologue/epilogue)"];
+  state.items.sort((a,b)=>order.indexOf(a.tier)-order.indexOf(b.tier)||
+    a.play.localeCompare(b.play)||a.nth-b.nth);
+  $("#start").classList.add("hidden"); $("#work").classList.remove("hidden");
+  state.idx=0; renderRails(); render();
+}
+
+/* ---------- navigation ---------- */
+function visible(){
+  return state.items.filter(i=>(!state.tier||i.tier===state.tier)&&(!state.play||i.play===state.play));
+}
+function current(){ const v=visible(); return v[Math.min(state.idx,v.length-1)]; }
+function go(step){
+  const v=visible(); if(!v.length) return;
+  state.idx=Math.max(0,Math.min(v.length-1,state.idx+step));
+  state.sel=[]; $("#filter").value=""; render();
+}
+
+/* ---------- rendering ---------- */
+function renderRails(){
+  const byTier={},byPlay={};
+  state.items.forEach(i=>{byTier[i.tier]=(byTier[i.tier]||0)+1;byPlay[i.play]=(byPlay[i.play]||0)+1;});
+  const mk=(obj,key,cur)=>`<button class="tbtn" data-${key}="" aria-current="${cur===""}">All<span class="n">${state.items.length}</span></button>`+
+    Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,n])=>
+      `<button class="tbtn" data-${key}="${esc(k)}" aria-current="${cur===k}">${esc(k.replace(/\.xml$/,""))}<span class="n">${n}</span></button>`).join("");
+  $("#tiers").innerHTML=mk(byTier,"tier",state.tier);
+  $("#plays").innerHTML=mk(byPlay,"play",state.play);
+}
+function speechHTML(node,isTarget,chars){
+  if(node.kind==="stage")
+    return `<div class="stagedir${isTarget?" key":""}">${esc(node.text)}</div>`;
+  if(node.kind==="head") return `<hr class="divider"><div class="stagedir">${esc(node.text)}</div>`;
+  const who=node.who?node.who.split(/\s+/).map(w=>{
+      const c=chars.find(c=>"#"+c.id===w); return c?c.name:w;}).join(", ")
+    :(node.label||"— no speaker —");
+  return `<div class="sp${isTarget?" target":""}"><span class="who">${esc(who)}</span>`+
+    `<span class="txt">${esc(node.text)}</span></div>`;
+}
+function render(){
+  const v=visible();
+  const it=current();
+  if(!it){ $("#scene").innerHTML='<p class="sub">Nothing left in this selection.</p>'; return; }
+  const play=state.plays.find(p=>p.name===it.play);
+  const seq=play.seq;
+
+  // the scene around it: six speeches either side, plus every stage direction between
+  let before=[],after=[],count=0;
+  for(let j=it.seqIndex-1;j>=0&&count<3;j--){ const n=seq[j]; if(n.kind==="pb")continue;
+    before.unshift(n); if(n.kind==="sp")count++; if(n.kind==="head")break; }
+  count=0;
+  for(let j=it.seqIndex+1;j<seq.length&&count<3;j++){ const n=seq[j]; if(n.kind==="pb")continue;
+    after.push(n); if(n.kind==="sp")count++; if(n.kind==="head")break; }
+
+  const decided=state.decisions.get(it.play+"|"+it.nth);
+  // preselect what the stage direction proposes, so confirming is one key
+  if(!state.sel.length){
+    if(decided) state.sel=decided.slice();
+    else if(it.proposal) state.sel=[it.proposal];
+  }
+  const selNames=state.sel.map(id=>{const c=play.chars.find(c=>c.id===id);return c?c.name:id;});
+  $("#scene").innerHTML=
+    `<div class="confirm${state.sel.length?"":" empty"}">`+
+      (state.sel.length
+        ? `<span class="q">Assign to</span> <b>${esc(selNames.join(" + "))}</b>`+
+          `<span class="hint"><kbd>Enter</kbd> confirm · <kbd>→</kbd> skip · pick another on the right</span>`
+        : `<span class="q">No proposal — choose a speaker</span>`+
+          `<span class="hint"><kbd>p</kbd> previous speaker · <kbd>→</kbd> skip</span>`)+
+      (decided?'<span class="done">already assigned to '+esc(decided.join(" "))+"</span>":"")+
+    `</div>`+
+    `<div class="crumb">${esc(it.play)} · speech ${it.nth}${it.page?" · page "+esc(it.page):""}`+
+    `${it.facs?" · facs "+esc(it.facs):""} · ${esc(it.tier)}</div>`+
+    `<div class="sub">${it.stage?esc(it.stage):"no stage direction governs this speech"}</div>`+
+    before.map(n=>speechHTML(n,false,play.chars)).join("")+
+    speechHTML(seq[it.seqIndex],true,play.chars)+
+    after.map(n=>speechHTML(n,false,play.chars)).join("");
+
+  const done=state.decisions.size;
+  $("#prog").textContent=`${state.idx+1} of ${v.length} shown · ${done} assigned · ${state.items.length-done} left overall`;
+  $("#barfill").style.width=(100*done/state.items.length).toFixed(1)+"%";
+  renderChars();
+  $("#sugg").innerHTML=it.cands.length
+    ? "named in the stage direction: "+it.cands.map(c=>"<b>"+esc(c)+"</b>").join(", ")
+    : "";
+  $("#scene").scrollTop=0;
+}
+function renderChars(){
+  const it=current(); if(!it) return;
+  const play=state.plays.find(p=>p.name===it.play);
+  const q=$("#filter").value.toLowerCase().replace(/[^a-z0-9]/g,"");
+  const list=play.chars.filter(c=>!q||(c.name+c.id).toLowerCase().replace(/[^a-z0-9]/g,"").includes(q));
+  $("#chars").innerHTML=list.map((c,i)=>
+    `<li><button data-id="${esc(c.id)}" class="${state.sel.includes(c.id)?"sel":""}">`+
+    `<span>${i<9?'<span class="sx">'+(i+1)+'</span> ':""}${esc(c.name)}</span>`+
+    `<span class="sx">${esc(c.sex||"?")}</span><span class="k">${esc(c.id)}</span></button></li>`).join("")
+    ||'<li style="color:var(--ink-3);font-size:.86rem;padding:6px 9px">no character matches</li>';
+}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),2000);}
+
+/* ---------- deciding ---------- */
+function assign(){
+  const it=current(); if(!it) return;
+  let ids=state.sel.slice();
+  const nid=$("#newid").value.trim(), nsex=$("#newsex").value;
+  if(nid){
+    if(!nsex){toast("Choose a sex for the new character");return;}
+    if(!/^[a-z][a-z0-9_-]*$/.test(nid)){toast("Use lowercase letters, digits, - and _");return;}
+    ids.push(nid);
+    const play=state.plays.find(p=>p.name===it.play);
+    if(!play.chars.some(c=>c.id===nid)) play.chars.push({id:nid,name:nid.replace(/[_-]/g," ")
+      .replace(/\b\w/g,m=>m.toUpperCase()),sex:nsex,isNew:true});
+    $("#newid").value="";$("#newsex").value="";
+  }
+  if(!ids.length){toast("Pick a character first");return;}
+  state.decisions.set(it.play+"|"+it.nth,ids);
+  go(1);
+}
+function save(){
+  const head=["file","nth_unassigned","tier","stage_direction","THIS_SPEECH","page","facsimile",
+    "characters_named_in_stage","suggestion_79pct","who","new_character_sex"];
+  const rows=[head.join(";")];
+  for(const it of state.items){
+    const d=state.decisions.get(it.play+"|"+it.nth);
+    const play=state.plays.find(p=>p.name===it.play);
+    const fresh=(d||[]).filter(id=>{const c=play.chars.find(c=>c.id===id);return c&&c.isNew;});
+    const sex=fresh.length?(play.chars.find(c=>c.id===fresh[0])||{}).sex||"":"";
+    const q=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"';
+    rows.push([q(it.play),it.nth,q(it.tier),q(it.stage),q(it.text.slice(0,160)),q(it.page),q(it.facs),
+      q(it.cands.join(" ")),q(it.tier==="one character enters"?it.cands[0]||"":""),
+      q((d||[]).join(" ")),q(sex)].join(";"));
+  }
+  const blob=new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="speeches_todo.csv";
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);
+  $("#savedinfo").textContent=state.decisions.size+" decisions saved";
+  try{localStorage.setItem("assign-speakers",JSON.stringify([...state.decisions]));}catch(e){}
+}
+
+/* ---------- events ---------- */
+const drop=$("#drop");
+drop.addEventListener("click",()=>$("#files").click());
+drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#files").click();}});
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("hot");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("hot");}));
+drop.addEventListener("drop",async e=>{
+  const dt=e.dataTransfer; if(!dt) return;
+  const out=[];
+  const walk=async entry=>{
+    if(entry.isFile) return new Promise(r=>entry.file(f=>{out.push(f);r();}));
+    if(entry.isDirectory){
+      const rd=entry.createReader();
+      const kids=await new Promise(r=>rd.readEntries(r));
+      for(const k of kids) await walk(k);
+    }
+  };
+  const ents=Array.from(dt.items||[]).map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+  if(ents.length){ for(const en of ents) await walk(en); load(out); }
+  else load(dt.files);
+});
+$("#files").addEventListener("change",e=>load(e.target.files));
+$("#files2").addEventListener("change",e=>load(e.target.files));
+$("#pickFiles").addEventListener("click",()=>$("#files2").click());
+$("#tiers").addEventListener("click",e=>{const b=e.target.closest("[data-tier]");if(!b)return;
+  state.tier=b.dataset.tier;state.idx=0;state.sel=[];renderRails();render();});
+$("#plays").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;
+  state.play=b.dataset.play;state.idx=0;state.sel=[];renderRails();render();});
+$("#chars").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;
+  const id=b.dataset.id;
+  state.sel=state.sel.includes(id)?state.sel.filter(x=>x!==id):state.sel.concat([id]);
+  renderChars();});
+$("#filter").addEventListener("input",renderChars);
+$("#assign").addEventListener("click",assign);
+$("#skip").addEventListener("click",()=>go(1));
+$("#back").addEventListener("click",()=>go(-1));
+$("#save").addEventListener("click",save);
+$("#restart").addEventListener("click",()=>{$("#work").classList.add("hidden");$("#start").classList.remove("hidden");});
+document.addEventListener("keydown",e=>{
+  if($("#work").classList.contains("hidden")) return;
+  const inBox=/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+  if(e.key==="Enter"){e.preventDefault();assign();return;}
+  if(inBox&&e.key!=="ArrowDown"&&e.key!=="ArrowUp") return;
+  const btns=$$("#chars button");
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();
+    const cur=btns.findIndex(b=>b.classList.contains("sel"));
+    const nxt=Math.max(0,Math.min(btns.length-1,cur+(e.key==="ArrowDown"?1:-1)));
+    if(btns[nxt]){state.sel=[btns[nxt].dataset.id];renderChars();
+      btns[nxt].scrollIntoView({block:"nearest"});}
+    return;
+  }
+  if(e.key==="ArrowRight"){e.preventDefault();go(1);return;}
+  if(e.key==="ArrowLeft"){e.preventDefault();go(-1);return;}
+  if(e.key==="p"){ // adopt the previous speaker, the usual answer for delivery directions
+    const it=current(); if(!it) return;
+    const play=state.plays.find(p=>p.name===it.play);
+    for(let j=it.seqIndex-1;j>=0;j--){ const n=play.seq[j];
+      if(n.kind==="sp"&&n.who){state.sel=n.who.split(/\s+/).map(w=>w.replace(/^#/,""));renderChars();break;} }
+    return;
+  }
+  if(/^[1-9]$/.test(e.key)){const b=btns[+e.key-1];
+    if(b){state.sel=[b.dataset.id];renderChars();}}
+});
+try{const raw=localStorage.getItem("assign-speakers");
+  if(raw) state.decisions=new Map(JSON.parse(raw));}catch(e){}
+
+</script>
+</body>
+</html>
