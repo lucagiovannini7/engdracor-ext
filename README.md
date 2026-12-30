@@ -1,6 +1,8 @@
 [![CC BY 4.0][cc-by-shield]][cc-by]
-# ECCO_Drama
-A collection of 288 English-language plays sourced from ECCO-TCP.
+
+# English Drama Corpus - Extension
+
+A collection of 271 English-language plays in TEI-XML, sourced from ECCO-TCP and now fully dracorised, ready to be onboarded onto ([EngDraCor](http://dracor.org/eng)).
 
 ## Changelog
 
@@ -23,6 +25,11 @@ JJ — Jan Jokisch · LG — Luca Giovannini · TK — Tabeer Khilji
 | 2026-12-30 | LG | author identifiers corrected: VIAF moved out of `persName`, 16 corrupt VIAF ids repaired |
 
 Full account in [`documentation.md`](documentation.md).
+
+#Based on previous work by Jan Jokisch, here the original repo README:#
+
+##ECCO_Drama
+A collection of 288 English-language plays sourced from ECCO-TCP.
 
 ## Project Description
 This project resulted out of the need to create a collection of 18<sup>th</sup>-century English-language plays. Instead of proceeding from manually encoding files, I thought it quicker and more beneficial for the community to improve upon the mostly automatically encoded files that resulted from the Eighteenth Century Collection Online-Text Creation Partnership ([ECCO-TCP](http://www.lib.umich.edu/tcp/ecco)). I have examined all the files containing dramatic components (in the form of stage directions), keeping only actual plays. In a second step, motivated by my own research interests, I have excluded everything not corresponding with my myopic understanding of full, spoken, dramatic works, i.e., the following genre were removed: operas, musical farces/plays/dramas, burlettas, oratorios, dramatic entertainments, masques, pantomimes, interludes, etc. What remains is a collection of comedies, tragedies, dramas, farces, plays, mock-tragedies, tragicomedies, etc. This leaves us with 288 files, of which 3 are translations from French and 12 are at present unfixable.
